@@ -1,0 +1,629 @@
+<!doctype html>
+<html lang="en" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Style Sense</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&amp;family=Outfit:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+  <style>
+    .font-display { font-family: 'Playfair Display', serif; }
+    .font-body { font-family: 'Outfit', sans-serif; }
+    
+    @keyframes float {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-20px) rotate(2deg); }
+    }
+    
+    @keyframes shimmer {
+      0% { background-position: -200% center; }
+      100% { background-position: 200% center; }
+    }
+    
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    @keyframes pulse-glow {
+      0%, 100% { box-shadow: 0 0 20px rgba(212, 175, 55, 0.3); }
+      50% { box-shadow: 0 0 40px rgba(212, 175, 55, 0.6); }
+    }
+    
+    .animate-float { animation: float 6s ease-in-out infinite; }
+    .animate-float-delay { animation: float 6s ease-in-out infinite 2s; }
+    .animate-shimmer {
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+      background-size: 200% 100%;
+      animation: shimmer 2s infinite;
+    }
+    .animate-fade-in { animation: fadeInUp 0.6s ease-out forwards; }
+    .animate-pulse-glow { animation: pulse-glow 2s ease-in-out infinite; }
+    
+    .glass {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    
+    .gradient-text {
+      background: linear-gradient(135deg, #d4af37, #f4e4bc, #d4af37);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    
+    .outfit-card {
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .outfit-card:hover {
+      transform: translateY(-8px) scale(1.02);
+    }
+    
+    .style-chip {
+      transition: all 0.3s ease;
+    }
+    .style-chip:hover {
+      transform: scale(1.05);
+    }
+    .style-chip.selected {
+      transform: scale(1.05);
+    }
+  </style>
+  <style>body { box-sizing: border-box; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full font-body">
+  <div id="app" class="min-h-full w-full overflow-auto" style="background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f0f1a 100%);"><!-- Decorative Elements -->
+   <div class="fixed inset-0 overflow-hidden pointer-events-none">
+    <div class="absolute top-20 left-10 w-64 h-64 rounded-full bg-gradient-to-br from-amber-500/10 to-transparent blur-3xl animate-float"></div>
+    <div class="absolute bottom-20 right-10 w-80 h-80 rounded-full bg-gradient-to-br from-rose-500/10 to-transparent blur-3xl animate-float-delay"></div>
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 rounded-full bg-gradient-to-br from-purple-500/5 to-transparent blur-3xl"></div>
+   </div><!-- Navigation -->
+   <nav class="relative z-10 px-6 py-4">
+    <div class="max-w-7xl mx-auto flex items-center justify-between">
+     <div class="flex items-center gap-3">
+      <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-400 to-amber-600 flex items-center justify-center">
+       <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
+       </svg>
+      </div><span id="nav-title" class="font-display text-xl text-white font-semibold">Style Sense</span>
+     </div>
+     <div class="hidden md:flex items-center gap-8"><button onclick="showSection('home')" class="text-gray-300 hover:text-amber-400 transition-colors">Home</button> <button onclick="showSection('quiz')" class="text-gray-300 hover:text-amber-400 transition-colors">Style Quiz</button> <button onclick="showSection('recommendations')" class="text-gray-300 hover:text-amber-400 transition-colors">Recommendations</button> <button onclick="showSection('wardrobe')" class="text-gray-300 hover:text-amber-400 transition-colors">My Wardrobe</button>
+     </div>
+    </div>
+   </nav><!-- Hero Section -->
+   <section id="home-section" class="relative z-10 px-6 py-16 md:py-24">
+    <div class="max-w-7xl mx-auto">
+     <div class="grid md:grid-cols-2 gap-12 items-center">
+      <div class="animate-fade-in">
+       <p class="text-amber-400 font-medium tracking-widest uppercase text-sm mb-4">AI-Powered Fashion</p>
+       <h1 id="hero-title" class="font-display text-5xl md:text-7xl text-white leading-tight mb-6">Style <span class="gradient-text">Sense</span></h1>
+       <p id="hero-tagline" class="text-gray-400 text-lg md:text-xl mb-8 leading-relaxed">Discover your perfect style with our intelligent fashion recommendation system. Let AI curate personalized outfits that match your unique taste.</p>
+       <div class="flex flex-wrap gap-4"><button id="cta-button" onclick="showSection('quiz')" class="px-8 py-4 bg-gradient-to-r from-amber-500 to-amber-600 text-white font-semibold rounded-xl hover:from-amber-600 hover:to-amber-700 transition-all duration-300 animate-pulse-glow"> Discover Your Style </button> <button onclick="showSection('recommendations')" class="px-8 py-4 glass text-white font-semibold rounded-xl hover:bg-white/20 transition-all duration-300"> View Lookbook </button>
+       </div><!-- Stats -->
+       <div class="grid grid-cols-3 gap-6 mt-12 pt-8 border-t border-white/10">
+        <div>
+         <p class="text-3xl font-display text-amber-400">50K+</p>
+         <p class="text-gray-500 text-sm">Happy Users</p>
+        </div>
+        <div>
+         <p class="text-3xl font-display text-amber-400">1M+</p>
+         <p class="text-gray-500 text-sm">Outfits Created</p>
+        </div>
+        <div>
+         <p class="text-3xl font-display text-amber-400">98%</p>
+         <p class="text-gray-500 text-sm">Satisfaction</p>
+        </div>
+       </div>
+      </div><!-- Hero Visual -->
+      <div class="relative">
+       <div class="relative w-full aspect-square max-w-md mx-auto"><!-- Floating outfit cards -->
+        <div class="absolute top-0 left-0 w-48 glass rounded-2xl p-4 animate-float shadow-2xl">
+         <div class="w-full aspect-square rounded-xl bg-gradient-to-br from-rose-400 to-pink-600 mb-3 flex items-center justify-center text-6xl">
+          👗
+         </div>
+         <p class="text-white font-medium">Evening Dress</p>
+         <p class="text-gray-400 text-sm">Elegant • Formal</p>
+        </div>
+        <div class="absolute bottom-0 right-0 w-48 glass rounded-2xl p-4 animate-float-delay shadow-2xl">
+         <div class="w-full aspect-square rounded-xl bg-gradient-to-br from-blue-400 to-indigo-600 mb-3 flex items-center justify-center text-6xl">
+          🧥
+         </div>
+         <p class="text-white font-medium">Smart Casual</p>
+         <p class="text-gray-400 text-sm">Modern • Versatile</p>
+        </div>
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-32 h-32 rounded-full bg-gradient-to-br from-amber-400 to-amber-600 flex items-center justify-center animate-pulse-glow">
+         <svg class="w-16 h-16 text-white" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+         </svg>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Style Quiz Section -->
+   <section id="quiz-section" class="relative z-10 px-6 py-16 hidden">
+    <div class="max-w-4xl mx-auto">
+     <div class="text-center mb-12 animate-fade-in">
+      <h2 class="font-display text-4xl md:text-5xl text-white mb-4">Find Your Style</h2>
+      <p class="text-gray-400 text-lg">Answer a few questions and let our AI discover your perfect fashion profile</p>
+     </div><!-- Progress Bar -->
+     <div class="mb-8">
+      <div class="flex justify-between text-sm text-gray-400 mb-2"><span>Progress</span> <span id="progress-text">Question 1 of 4</span>
+      </div>
+      <div class="h-2 bg-white/10 rounded-full overflow-hidden">
+       <div id="progress-bar" class="h-full bg-gradient-to-r from-amber-400 to-amber-600 rounded-full transition-all duration-500" style="width: 25%"></div>
+      </div>
+     </div><!-- Quiz Container -->
+     <div id="quiz-container" class="glass rounded-3xl p-8 md:p-12"><!-- Question 1: Style Preference -->
+      <div id="question-1" class="quiz-question">
+       <h3 class="font-display text-2xl text-white mb-6">What's your go-to style?</h3>
+       <div class="grid grid-cols-2 md:grid-cols-4 gap-4"><button onclick="selectStyle('casual', this)" class="style-chip glass rounded-2xl p-6 text-center hover:bg-white/20 group" data-style="casual">
+         <div class="text-5xl mb-3 group-hover:scale-110 transition-transform">
+          👕
+         </div><p class="text-white font-medium">Casual</p><p class="text-gray-400 text-sm">Relaxed &amp; Comfy</p></button> <button onclick="selectStyle('formal', this)" class="style-chip glass rounded-2xl p-6 text-center hover:bg-white/20 group" data-style="formal">
+         <div class="text-5xl mb-3 group-hover:scale-110 transition-transform">
+          👔
+         </div><p class="text-white font-medium">Formal</p><p class="text-gray-400 text-sm">Professional</p></button> <button onclick="selectStyle('bohemian', this)" class="style-chip glass rounded-2xl p-6 text-center hover:bg-white/20 group" data-style="bohemian">
+         <div class="text-5xl mb-3 group-hover:scale-110 transition-transform">
+          🌸
+         </div><p class="text-white font-medium">Bohemian</p><p class="text-gray-400 text-sm">Free-spirited</p></button> <button onclick="selectStyle('streetwear', this)" class="style-chip glass rounded-2xl p-6 text-center hover:bg-white/20 group" data-style="streetwear">
+         <div class="text-5xl mb-3 group-hover:scale-110 transition-transform">
+          🧢
+         </div><p class="text-white font-medium">Streetwear</p><p class="text-gray-400 text-sm">Urban &amp; Bold</p></button>
+       </div>
+      </div><!-- Question 2: Color Preference -->
+      <div id="question-2" class="quiz-question hidden">
+       <h3 class="font-display text-2xl text-white mb-6">Which color palette speaks to you?</h3>
+       <div class="grid grid-cols-2 md:grid-cols-4 gap-4"><button onclick="selectColor('neutrals', this)" class="style-chip glass rounded-2xl p-6 text-center hover:bg-white/20" data-color="neutrals">
+         <div class="flex gap-1 justify-center mb-3">
+          <div class="w-6 h-6 rounded-full bg-stone-200"></div>
+          <div class="w-6 h-6 rounded-full bg-stone-400"></div>
+          <div class="w-6 h-6 rounded-full bg-stone-600"></div>
+         </div><p class="text-white font-medium">Neutrals</p><p class="text-gray-400 text-sm">Timeless</p></button> <button onclick="selectColor('pastels', this)" class="style-chip glass rounded-2xl p-6 text-center hover:bg-white/20" data-color="pastels">
+         <div class="flex gap-1 justify-center mb-3">
+          <div class="w-6 h-6 rounded-full bg-pink-200"></div>
+          <div class="w-6 h-6 rounded-full bg-blue-200"></div>
+          <div class="w-6 h-6 rounded-full bg-purple-200"></div>
+         </div><p class="text-white font-medium">Pastels</p><p class="text-gray-400 text-sm">Soft &amp; Sweet</p></button> <button onclick="selectColor('bold', this)" class="style-chip glass rounded-2xl p-6 text-center hover:bg-white/20" data-color="bold">
+         <div class="flex gap-1 justify-center mb-3">
+          <div class="w-6 h-6 rounded-full bg-red-500"></div>
+          <div class="w-6 h-6 rounded-full bg-yellow-500"></div>
+          <div class="w-6 h-6 rounded-full bg-blue-500"></div>
+         </div><p class="text-white font-medium">Bold</p><p class="text-gray-400 text-sm">Vibrant</p></button> <button onclick="selectColor('earth', this)" class="style-chip glass rounded-2xl p-6 text-center hover:bg-white/20" data-color="earth">
+         <div class="flex gap-1 justify-center mb-3">
+          <div class="w-6 h-6 rounded-full bg-amber-600"></div>
+          <div class="w-6 h-6 rounded-full bg-green-700"></div>
+          <div class="w-6 h-6 rounded-full bg-orange-800"></div>
+         </div><p class="text-white font-medium">Earth</p><p class="text-gray-400 text-sm">Natural</p></button>
+       </div>
+      </div><!-- Question 3: Occasion -->
+      <div id="question-3" class="quiz-question hidden">
+       <h3 class="font-display text-2xl text-white mb-6">What occasions do you dress for most?</h3>
+       <div class="grid grid-cols-2 md:grid-cols-4 gap-4"><button onclick="selectOccasion('work', this)" class="style-chip glass rounded-2xl p-6 text-center hover:bg-white/20" data-occasion="work">
+         <div class="text-5xl mb-3">
+          💼
+         </div><p class="text-white font-medium">Work</p><p class="text-gray-400 text-sm">Office Ready</p></button> <button onclick="selectOccasion('weekend', this)" class="style-chip glass rounded-2xl p-6 text-center hover:bg-white/20" data-occasion="weekend">
+         <div class="text-5xl mb-3">
+          ☀️
+         </div><p class="text-white font-medium">Weekend</p><p class="text-gray-400 text-sm">Leisure Time</p></button> <button onclick="selectOccasion('date', this)" class="style-chip glass rounded-2xl p-6 text-center hover:bg-white/20" data-occasion="date">
+         <div class="text-5xl mb-3">
+          🌹
+         </div><p class="text-white font-medium">Date Night</p><p class="text-gray-400 text-sm">Romantic</p></button> <button onclick="selectOccasion('party', this)" class="style-chip glass rounded-2xl p-6 text-center hover:bg-white/20" data-occasion="party">
+         <div class="text-5xl mb-3">
+          🎉
+         </div><p class="text-white font-medium">Party</p><p class="text-gray-400 text-sm">Stand Out</p></button>
+       </div>
+      </div><!-- Question 4: Budget -->
+      <div id="question-4" class="quiz-question hidden">
+       <h3 class="font-display text-2xl text-white mb-6">What's your fashion budget preference?</h3>
+       <div class="grid grid-cols-2 md:grid-cols-4 gap-4"><button onclick="selectBudget('budget', this)" class="style-chip glass rounded-2xl p-6 text-center hover:bg-white/20" data-budget="budget">
+         <div class="text-5xl mb-3">
+          💰
+         </div><p class="text-white font-medium">Budget</p><p class="text-gray-400 text-sm">Under $50</p></button> <button onclick="selectBudget('mid', this)" class="style-chip glass rounded-2xl p-6 text-center hover:bg-white/20" data-budget="mid">
+         <div class="text-5xl mb-3">
+          💎
+         </div><p class="text-white font-medium">Mid-Range</p><p class="text-gray-400 text-sm">$50 - $150</p></button> <button onclick="selectBudget('premium', this)" class="style-chip glass rounded-2xl p-6 text-center hover:bg-white/20" data-budget="premium">
+         <div class="text-5xl mb-3">
+          👑
+         </div><p class="text-white font-medium">Premium</p><p class="text-gray-400 text-sm">$150 - $500</p></button> <button onclick="selectBudget('luxury', this)" class="style-chip glass rounded-2xl p-6 text-center hover:bg-white/20" data-budget="luxury">
+         <div class="text-5xl mb-3">
+          ✨
+         </div><p class="text-white font-medium">Luxury</p><p class="text-gray-400 text-sm">$500+</p></button>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Recommendations Section -->
+   <section id="recommendations-section" class="relative z-10 px-6 py-16 hidden">
+    <div class="max-w-7xl mx-auto">
+     <div class="text-center mb-12 animate-fade-in">
+      <p class="text-amber-400 font-medium tracking-widest uppercase text-sm mb-4">AI-Curated For You</p>
+      <h2 class="font-display text-4xl md:text-5xl text-white mb-4">Your Style Recommendations</h2>
+      <p id="style-profile" class="text-gray-400 text-lg">Based on your style profile: <span class="text-amber-400 font-medium">Casual Chic</span></p>
+     </div><!-- Filter Tabs -->
+     <div class="flex flex-wrap justify-center gap-3 mb-12"><button onclick="filterOutfits('all')" class="filter-btn px-6 py-2 rounded-full bg-amber-500 text-white font-medium transition-all" data-filter="all">All Looks</button> <button onclick="filterOutfits('casual')" class="filter-btn px-6 py-2 rounded-full glass text-gray-300 hover:bg-white/20 transition-all" data-filter="casual">Casual</button> <button onclick="filterOutfits('work')" class="filter-btn px-6 py-2 rounded-full glass text-gray-300 hover:bg-white/20 transition-all" data-filter="work">Work</button> <button onclick="filterOutfits('evening')" class="filter-btn px-6 py-2 rounded-full glass text-gray-300 hover:bg-white/20 transition-all" data-filter="evening">Evening</button> <button onclick="filterOutfits('weekend')" class="filter-btn px-6 py-2 rounded-full glass text-gray-300 hover:bg-white/20 transition-all" data-filter="weekend">Weekend</button>
+     </div><!-- Outfit Grid -->
+     <div id="outfit-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"><!-- Outfit cards will be generated here -->
+     </div><!-- Load More -->
+     <div class="text-center mt-12"><button onclick="loadMoreOutfits()" class="px-8 py-4 glass text-white font-semibold rounded-xl hover:bg-white/20 transition-all duration-300"> Generate More Looks ✨ </button>
+     </div>
+    </div>
+   </section><!-- Wardrobe Section -->
+   <section id="wardrobe-section" class="relative z-10 px-6 py-16 hidden">
+    <div class="max-w-7xl mx-auto">
+     <div class="text-center mb-12 animate-fade-in">
+      <p class="text-amber-400 font-medium tracking-widest uppercase text-sm mb-4">Your Collection</p>
+      <h2 class="font-display text-4xl md:text-5xl text-white mb-4">My Wardrobe</h2>
+      <p class="text-gray-400 text-lg">Save your favorite looks and build your dream wardrobe</p>
+     </div>
+     <div id="wardrobe-empty" class="glass rounded-3xl p-12 text-center">
+      <div class="text-8xl mb-6">
+       👗
+      </div>
+      <h3 class="font-display text-2xl text-white mb-4">Your wardrobe is empty</h3>
+      <p class="text-gray-400 mb-8">Start exploring recommendations and save your favorite looks!</p><button onclick="showSection('recommendations')" class="px-8 py-4 bg-gradient-to-r from-amber-500 to-amber-600 text-white font-semibold rounded-xl hover:from-amber-600 hover:to-amber-700 transition-all duration-300"> Browse Recommendations </button>
+     </div>
+     <div id="wardrobe-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 hidden"><!-- Saved outfits will appear here -->
+     </div>
+    </div>
+   </section><!-- Style Result Modal -->
+   <div id="result-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-6">
+    <div class="absolute inset-0 bg-black/80 backdrop-blur-sm" onclick="closeResultModal()"></div>
+    <div class="relative glass rounded-3xl p-8 md:p-12 max-w-2xl w-full animate-fade-in"><button onclick="closeResultModal()" class="absolute top-4 right-4 text-gray-400 hover:text-white transition-colors">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+      </svg></button>
+     <div class="text-center">
+      <div class="w-24 h-24 rounded-full bg-gradient-to-br from-amber-400 to-amber-600 flex items-center justify-center mx-auto mb-6 animate-pulse-glow">
+       <svg class="w-12 h-12 text-white" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+       </svg>
+      </div>
+      <h3 class="font-display text-3xl text-white mb-4">Your Style Profile</h3>
+      <p id="result-style" class="text-2xl gradient-text font-display mb-6">Casual Chic</p>
+      <p id="result-description" class="text-gray-400 mb-8 leading-relaxed">You have a refined taste that balances comfort with elegance. Your style is effortlessly cool with a touch of sophistication.</p><button onclick="closeResultModal(); showSection('recommendations')" class="px-8 py-4 bg-gradient-to-r from-amber-500 to-amber-600 text-white font-semibold rounded-xl hover:from-amber-600 hover:to-amber-700 transition-all duration-300"> See Your Recommendations </button>
+     </div>
+    </div>
+   </div>
+  </div>
+  <script>
+    // Default Configuration
+    const defaultConfig = {
+      main_title: "Style Sense",
+      tagline: "AI-Powered Fashion Recommendations",
+      cta_button_text: "Discover Your Style",
+      background_color: "#1a1a2e",
+      text_color: "#ffffff",
+      accent_color: "#d4af37",
+      card_color: "rgba(255, 255, 255, 0.1)",
+      secondary_text_color: "#9ca3af",
+      font_family: "Outfit",
+      font_size: 16
+    };
+
+    // State
+    let currentQuestion = 1;
+    let userPreferences = {
+      style: null,
+      color: null,
+      occasion: null,
+      budget: null
+    };
+    let savedOutfits = [];
+    let currentFilter = 'all';
+
+    // Outfit Data
+    const outfitData = [
+      { id: 1, name: "City Explorer", category: "casual", emoji: "🧥", items: ["Oversized blazer", "White tee", "High-waisted jeans", "White sneakers"], colors: ["#2d3748", "#ffffff", "#4299e1"], match: 95 },
+      { id: 2, name: "Power Meeting", category: "work", emoji: "👔", items: ["Tailored suit", "Silk blouse", "Pointed heels", "Leather bag"], colors: ["#1a202c", "#e2e8f0", "#c53030"], match: 92 },
+      { id: 3, name: "Sunset Soirée", category: "evening", emoji: "👗", items: ["Midi wrap dress", "Statement earrings", "Strappy sandals", "Clutch bag"], colors: ["#9f7aea", "#fed7e2", "#fbd38d"], match: 98 },
+      { id: 4, name: "Brunch Ready", category: "weekend", emoji: "🌸", items: ["Floral sundress", "Denim jacket", "Espadrilles", "Woven bag"], colors: ["#fbb6ce", "#4299e1", "#f6e05e"], match: 88 },
+      { id: 5, name: "Urban Edge", category: "casual", emoji: "🧢", items: ["Leather jacket", "Band tee", "Black jeans", "Combat boots"], colors: ["#1a202c", "#2d3748", "#718096"], match: 91 },
+      { id: 6, name: "Garden Party", category: "evening", emoji: "🌺", items: ["A-line dress", "Pearl accessories", "Block heels", "Silk scarf"], colors: ["#68d391", "#f687b3", "#faf089"], match: 89 }
+    ];
+
+    // Initialize Element SDK
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange: async (config) => {
+          // Update text content
+          document.getElementById('nav-title').textContent = config.main_title || defaultConfig.main_title;
+          document.getElementById('hero-title').innerHTML = `Style <span class="gradient-text">${(config.main_title || defaultConfig.main_title).split(' ')[1] || 'Sense'}</span>`;
+          document.getElementById('hero-tagline').textContent = config.tagline || defaultConfig.tagline;
+          document.getElementById('cta-button').textContent = config.cta_button_text || defaultConfig.cta_button_text;
+
+          // Update fonts
+          const fontFamily = config.font_family || defaultConfig.font_family;
+          document.querySelectorAll('.font-body').forEach(el => {
+            el.style.fontFamily = `${fontFamily}, sans-serif`;
+          });
+
+          // Update font sizes
+          const baseSize = config.font_size || defaultConfig.font_size;
+          document.documentElement.style.fontSize = `${baseSize}px`;
+
+          // Update colors
+          const accentColor = config.accent_color || defaultConfig.accent_color;
+          document.documentElement.style.setProperty('--accent-color', accentColor);
+        },
+        mapToCapabilities: (config) => ({
+          recolorables: [
+            {
+              get: () => config.background_color || defaultConfig.background_color,
+              set: (value) => { config.background_color = value; window.elementSdk.setConfig({ background_color: value }); }
+            },
+            {
+              get: () => config.card_color || defaultConfig.card_color,
+              set: (value) => { config.card_color = value; window.elementSdk.setConfig({ card_color: value }); }
+            },
+            {
+              get: () => config.text_color || defaultConfig.text_color,
+              set: (value) => { config.text_color = value; window.elementSdk.setConfig({ text_color: value }); }
+            },
+            {
+              get: () => config.accent_color || defaultConfig.accent_color,
+              set: (value) => { config.accent_color = value; window.elementSdk.setConfig({ accent_color: value }); }
+            },
+            {
+              get: () => config.secondary_text_color || defaultConfig.secondary_text_color,
+              set: (value) => { config.secondary_text_color = value; window.elementSdk.setConfig({ secondary_text_color: value }); }
+            }
+          ],
+          borderables: [],
+          fontEditable: {
+            get: () => config.font_family || defaultConfig.font_family,
+            set: (value) => { config.font_family = value; window.elementSdk.setConfig({ font_family: value }); }
+          },
+          fontSizeable: {
+            get: () => config.font_size || defaultConfig.font_size,
+            set: (value) => { config.font_size = value; window.elementSdk.setConfig({ font_size: value }); }
+          }
+        }),
+        mapToEditPanelValues: (config) => new Map([
+          ["main_title", config.main_title || defaultConfig.main_title],
+          ["tagline", config.tagline || defaultConfig.tagline],
+          ["cta_button_text", config.cta_button_text || defaultConfig.cta_button_text]
+        ])
+      });
+    }
+
+    // Navigation
+    function showSection(section) {
+      const sections = ['home', 'quiz', 'recommendations', 'wardrobe'];
+      sections.forEach(s => {
+        const el = document.getElementById(`${s}-section`);
+        if (el) el.classList.add('hidden');
+      });
+      
+      const targetSection = document.getElementById(`${section}-section`);
+      if (targetSection) {
+        targetSection.classList.remove('hidden');
+        targetSection.classList.add('animate-fade-in');
+      }
+
+      if (section === 'recommendations') {
+        renderOutfits();
+      }
+      if (section === 'wardrobe') {
+        renderWardrobe();
+      }
+    }
+
+    // Quiz Functions
+    function selectStyle(style, element) {
+      userPreferences.style = style;
+      highlightSelection(element, 'question-1');
+      setTimeout(() => nextQuestion(), 300);
+    }
+
+    function selectColor(color, element) {
+      userPreferences.color = color;
+      highlightSelection(element, 'question-2');
+      setTimeout(() => nextQuestion(), 300);
+    }
+
+    function selectOccasion(occasion, element) {
+      userPreferences.occasion = occasion;
+      highlightSelection(element, 'question-3');
+      setTimeout(() => nextQuestion(), 300);
+    }
+
+    function selectBudget(budget, element) {
+      userPreferences.budget = budget;
+      highlightSelection(element, 'question-4');
+      setTimeout(() => showResults(), 300);
+    }
+
+    function highlightSelection(element, questionId) {
+      const container = document.getElementById(questionId);
+      container.querySelectorAll('.style-chip').forEach(chip => {
+        chip.classList.remove('selected', 'bg-amber-500/30', 'border-amber-400');
+      });
+      element.classList.add('selected', 'bg-amber-500/30', 'border-amber-400');
+    }
+
+    function nextQuestion() {
+      document.getElementById(`question-${currentQuestion}`).classList.add('hidden');
+      currentQuestion++;
+      document.getElementById(`question-${currentQuestion}`).classList.remove('hidden');
+      
+      const progress = (currentQuestion / 4) * 100;
+      document.getElementById('progress-bar').style.width = `${progress}%`;
+      document.getElementById('progress-text').textContent = `Question ${currentQuestion} of 4`;
+    }
+
+    function showResults() {
+      const styleProfiles = {
+        casual: { name: "Casual Chic", desc: "You have a refined taste that balances comfort with elegance. Your style is effortlessly cool with a touch of sophistication." },
+        formal: { name: "Power Professional", desc: "You command attention with your polished and authoritative style. Every outfit is carefully curated to make a lasting impression." },
+        bohemian: { name: "Free Spirit", desc: "Your style reflects your creative and adventurous soul. You love unique pieces that tell a story and express your individuality." },
+        streetwear: { name: "Urban Trendsetter", desc: "You're always ahead of the curve with bold, statement-making looks. Your style is a perfect blend of comfort and cutting-edge fashion." }
+      };
+
+      const profile = styleProfiles[userPreferences.style] || styleProfiles.casual;
+      
+      document.getElementById('result-style').textContent = profile.name;
+      document.getElementById('result-description').textContent = profile.desc;
+      document.getElementById('style-profile').innerHTML = `Based on your style profile: <span class="text-amber-400 font-medium">${profile.name}</span>`;
+      
+      document.getElementById('result-modal').classList.remove('hidden');
+      document.getElementById('result-modal').classList.add('flex');
+    }
+
+    function closeResultModal() {
+      document.getElementById('result-modal').classList.add('hidden');
+      document.getElementById('result-modal').classList.remove('flex');
+    }
+
+    // Outfit Functions
+    function renderOutfits() {
+      const grid = document.getElementById('outfit-grid');
+      const filtered = currentFilter === 'all' 
+        ? outfitData 
+        : outfitData.filter(o => o.category === currentFilter);
+      
+      grid.innerHTML = filtered.map((outfit, index) => `
+        <div class="outfit-card glass rounded-3xl overflow-hidden" style="animation-delay: ${index * 0.1}s">
+          <div class="relative">
+            <div class="aspect-[4/5] bg-gradient-to-br from-gray-800 to-gray-900 flex items-center justify-center">
+              <span class="text-9xl">${outfit.emoji}</span>
+            </div>
+            <div class="absolute top-4 right-4 px-3 py-1 rounded-full bg-green-500/20 text-green-400 text-sm font-medium">
+              ${outfit.match}% Match
+            </div>
+            <button onclick="toggleSave(${outfit.id})" class="absolute top-4 left-4 w-10 h-10 rounded-full glass flex items-center justify-center hover:bg-white/30 transition-all ${savedOutfits.includes(outfit.id) ? 'text-red-400' : 'text-white'}">
+              <svg class="w-5 h-5" fill="${savedOutfits.includes(outfit.id) ? 'currentColor' : 'none'}" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+              </svg>
+            </button>
+          </div>
+          <div class="p-6">
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="font-display text-xl text-white">${outfit.name}</h3>
+              <div class="flex gap-1">
+                ${outfit.colors.map(c => `<div class="w-4 h-4 rounded-full" style="background: ${c}"></div>`).join('')}
+              </div>
+            </div>
+            <ul class="space-y-1 mb-4">
+              ${outfit.items.map(item => `<li class="text-gray-400 text-sm flex items-center gap-2"><span class="w-1 h-1 rounded-full bg-amber-400"></span>${item}</li>`).join('')}
+            </ul>
+            <button onclick="viewOutfitDetails(${outfit.id})" class="w-full py-3 rounded-xl bg-white/5 text-white font-medium hover:bg-white/10 transition-all">
+              View Details
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function filterOutfits(filter) {
+      currentFilter = filter;
+      
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        if (btn.dataset.filter === filter) {
+          btn.classList.remove('glass', 'text-gray-300');
+          btn.classList.add('bg-amber-500', 'text-white');
+        } else {
+          btn.classList.add('glass', 'text-gray-300');
+          btn.classList.remove('bg-amber-500', 'text-white');
+        }
+      });
+      
+      renderOutfits();
+    }
+
+    function toggleSave(outfitId) {
+      const index = savedOutfits.indexOf(outfitId);
+      if (index > -1) {
+        savedOutfits.splice(index, 1);
+      } else {
+        savedOutfits.push(outfitId);
+      }
+      renderOutfits();
+      renderWardrobe();
+    }
+
+    function loadMoreOutfits() {
+      const newOutfits = [
+        { id: outfitData.length + 1, name: "Minimalist Luxe", category: "work", emoji: "🤍", items: ["Cashmere sweater", "Tailored trousers", "Loafers", "Tote bag"], colors: ["#e2e8f0", "#cbd5e0", "#a0aec0"], match: 87 },
+        { id: outfitData.length + 2, name: "Festival Ready", category: "weekend", emoji: "🌈", items: ["Crochet top", "Denim shorts", "Ankle boots", "Fringe bag"], colors: ["#f6ad55", "#fc8181", "#9f7aea"], match: 85 },
+        { id: outfitData.length + 3, name: "Cocktail Hour", category: "evening", emoji: "🥂", items: ["Sequin top", "Silk pants", "Stilettos", "Chain bag"], colors: ["#d69e2e", "#1a202c", "#e53e3e"], match: 93 }
+      ];
+      outfitData.push(...newOutfits);
+      renderOutfits();
+    }
+
+    function viewOutfitDetails(outfitId) {
+      const outfit = outfitData.find(o => o.id === outfitId);
+      if (outfit) {
+        // Simple inline detail view
+        const detailHtml = `
+          <div class="fixed inset-0 z-50 flex items-center justify-center p-6">
+            <div class="absolute inset-0 bg-black/80 backdrop-blur-sm" onclick="this.parentElement.remove()"></div>
+            <div class="relative glass rounded-3xl p-8 max-w-lg w-full">
+              <button onclick="this.closest('.fixed').remove()" class="absolute top-4 right-4 text-gray-400 hover:text-white">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                </svg>
+              </button>
+              <div class="text-center mb-6">
+                <div class="text-8xl mb-4">${outfit.emoji}</div>
+                <h3 class="font-display text-2xl text-white">${outfit.name}</h3>
+                <p class="text-amber-400">${outfit.match}% Match</p>
+              </div>
+              <div class="space-y-3 mb-6">
+                ${outfit.items.map(item => `
+                  <div class="flex items-center justify-between p-3 rounded-xl bg-white/5">
+                    <span class="text-white">${item}</span>
+                    <span class="text-gray-400 text-sm">View similar →</span>
+                  </div>
+                `).join('')}
+              </div>
+              <button onclick="toggleSave(${outfit.id}); this.closest('.fixed').remove();" class="w-full py-4 rounded-xl ${savedOutfits.includes(outfit.id) ? 'bg-red-500/20 text-red-400' : 'bg-gradient-to-r from-amber-500 to-amber-600 text-white'} font-semibold transition-all">
+                ${savedOutfits.includes(outfit.id) ? 'Remove from Wardrobe' : 'Save to Wardrobe'}
+              </button>
+            </div>
+          </div>
+        `;
+        document.body.insertAdjacentHTML('beforeend', detailHtml);
+      }
+    }
+
+    // Wardrobe Functions
+    function renderWardrobe() {
+      const emptyEl = document.getElementById('wardrobe-empty');
+      const gridEl = document.getElementById('wardrobe-grid');
+      
+      if (savedOutfits.length === 0) {
+        emptyEl.classList.remove('hidden');
+        gridEl.classList.add('hidden');
+      } else {
+        emptyEl.classList.add('hidden');
+        gridEl.classList.remove('hidden');
+        
+        const saved = outfitData.filter(o => savedOutfits.includes(o.id));
+        gridEl.innerHTML = saved.map((outfit, index) => `
+          <div class="outfit-card glass rounded-3xl overflow-hidden" style="animation-delay: ${index * 0.1}s">
+            <div class="relative">
+              <div class="aspect-[4/5] bg-gradient-to-br from-gray-800 to-gray-900 flex items-center justify-center">
+                <span class="text-9xl">${outfit.emoji}</span>
+              </div>
+              <button onclick="toggleSave(${outfit.id})" class="absolute top-4 right-4 w-10 h-10 rounded-full glass flex items-center justify-center hover:bg-red-500/30 text-red-400 transition-all">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+                </svg>
+              </button>
+            </div>
+            <div class="p-6">
+              <h3 class="font-display text-xl text-white mb-2">${outfit.name}</h3>
+              <p class="text-gray-400 text-sm">${outfit.items.length} items • ${outfit.match}% match</p>
+            </div>
+          </div>
+        `).join('');
+      }
+    }
+
+    // Initialize
+    renderOutfits();
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9cedc0cde5abf586',t:'MTc3MTI1MjMzNC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
